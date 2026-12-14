@@ -14,7 +14,7 @@ module if_id_reg(
 	always @(posedge clk) begin
 		if (flush) begin
 			instr_out <= 32'b0;
-			pc_out <= 32'b0;
+			pc_out <= 32'h00000013;
 			pc_plus4_out <= 32'b0;
 		end
 		else if (!stall) begin

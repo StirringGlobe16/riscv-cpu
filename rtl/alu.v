@@ -9,15 +9,15 @@ module alu (
 );
 
 localparam ADD = 4'b0000;
-localparam SUB = 4'0001;
-localparam AND = 4'0010;
-localparam OR = 4'0011;
-localparam XOR = 4'0100;
-localparam SLL = 4'0101;
-localparam SRL = 4'0110;
-localparam SRA = 4'0111;
-localparam SLT = 4'1000;
-localparam SLTU = 4'1001;
+localparam SUB = 4'b0001;
+localparam AND = 4'b0010;
+localparam OR = 4'b0011;
+localparam XOR = 4'b0100;
+localparam SLL = 4'b0101;
+localparam SRL = 4'b0110;
+localparam SRA = 4'b0111;
+localparam SLT = 4'b1000;
+localparam SLTU = 4'b1001;
 
 always @(*) begin
     case (alu_op) 
