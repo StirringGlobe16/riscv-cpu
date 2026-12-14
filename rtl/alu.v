@@ -7,7 +7,6 @@ module alu (
     output wire       zero
 
 );
-endmodule
 
 localparam ADD = 4'b0000;
 localparam SUB = 4'0001;
@@ -36,3 +35,5 @@ always @(*) begin
         default: result = 32'b0;
     endcase
 end
+
+endmodule
