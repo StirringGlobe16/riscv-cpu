@@ -1,4 +1,4 @@
-'timescale 1ns/1ps
+`timescale 1ns/1ps
 
 module alu_tb;
     reg[31:0] a,b;
@@ -7,7 +7,7 @@ module alu_tb;
     wire zero;
 
 
-    alu dut (.a(a), .b(b), .alu_op(alu_op), .result(result))
+    alu dut (.a(a), .b(b), .alu_op(alu_op), .result(result), .zero(zero));
 
     integer errors;
 
@@ -17,10 +17,10 @@ module alu_tb;
         input [31:0] expected;
         begin   
             a = ta; b = tb; alu_op = top;
-            #10
-            if(result !+= expected) begin
+            #10;
+            if(result !== expected) begin
                 $display("FAIL op=%b a=%0d b=%0d got=%0d expected=%0d",
-                    top,ta,tb,results,expected); 
+                    top,ta,tb,result,expected); 
                 errors = errors + 1;
             end
         end
@@ -44,3 +44,5 @@ module alu_tb;
     else $display("%0d TESTS FAILED", errors);
     $finish;
 end
+
+endmodule

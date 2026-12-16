@@ -19,6 +19,8 @@ localparam SRA = 4'b0111;
 localparam SLT = 4'b1000;
 localparam SLTU = 4'b1001;
 
+assign zero = (result == 32'b0);
+
 always @(*) begin
     case (alu_op) 
         ADD:    result = a + b;
